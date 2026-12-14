@@ -1,5 +1,6 @@
 import unittest
 from contextlib import nullcontext
+from functools import partial
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -152,6 +153,9 @@ class TestHostTensorIndicesEvent(CustomTestCase):
             disagg_prefill_pending_chunk_rids=set(),
             disaggregation_mode=DisaggregationMode.PREFILL,
             transfer_backend=TransferBackend.NIXL,
+        )
+        scheduler._state_transfer_payloads = partial(
+            SchedulerDisaggregationPrefillMixin._state_transfer_payloads, scheduler
         )
         with patch(
             "sglang.srt.disaggregation.prefill.async_d2h",
